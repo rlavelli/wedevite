@@ -1,0 +1,100 @@
+/* ==========================================================================
+   Il prossimo viaggio: carosello di foto nella sezione regalo (variante luce).
+   Scorre da solo (pausa al passaggio del mouse, al tocco, durante il trascinamento
+   e fuori schermo); si sfoglia col dito, trascinando le foto col mouse o la barra.
+   Con "riduci movimento" non scorre da solo.
+   ========================================================================== */
+
+.trip {
+  --h: min(30rem, 118vw, 64vh);     /* altezza delle foto */
+  --cap: 86vw;                      /* larghezza massima di una foto */
+  --gap: clamp(.75rem, 2vw, 1.25rem);
+  --dur: 5.5s;                      /* tempo per ogni foto */
+  margin: clamp(3rem, 9vw, 4.5rem) 0 0;
+}
+@supports (height: 1svh) { .trip { --h: min(30rem, 118vw, 64svh); } }
+
+.trip__head { text-align: center; padding: 0 var(--gutter); }
+.trip__head .eyebrow { margin-bottom: .2rem; color: var(--oro); opacity: 1; }
+.trip__dest { margin: 0 0 clamp(1.5rem, 5vw, 2.25rem); font: 400 clamp(3.6rem, 15vw, 5.75rem)/1.05 var(--script); color: var(--accento); }
+
+/* pista: la prima e l'ultima foto possono arrivare al centro grazie al margine calcolato */
+.trip__track {
+  position: relative;
+  display: flex; gap: var(--gap);
+  overflow-x: auto; overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  padding: .5rem calc(50% - min(var(--h) * var(--r-last, 1), var(--cap)) / 2) .5rem calc(50% - min(var(--h) * var(--r-first, 1), var(--cap)) / 2);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  cursor: grab;
+  -webkit-user-select: none; user-select: none;
+}
+/* trascinamento (foto o barra): niente aggancio finché si tiene premuto */
+.trip.is-dragging .trip__track { scroll-snap-type: none; cursor: grabbing; }
+.trip.is-dragging, .trip.is-dragging * { cursor: grabbing !important; }
+.trip__slide img { -webkit-user-drag: none; pointer-events: none; }
+.trip__track::-webkit-scrollbar { display: none; }
+.trip__track:focus-visible { outline: 1px solid var(--oro); outline-offset: -1px; }
+
+.trip__slide {
+  position: relative; flex: none; margin: 0;
+  width: min(var(--h) * var(--r, 1), var(--cap)); height: var(--h);
+  overflow: hidden; scroll-snap-align: center; scroll-snap-stop: always;
+  background: var(--accento);
+  opacity: .5; transform: scale(.93);
+  transition: opacity .8s var(--ease), transform .8s var(--ease);
+}
+.trip__slide.is-active { opacity: 1; transform: none; }
+.trip__slide picture, .trip__slide img { width: 100%; height: 100%; }
+.trip__slide img {
+  object-fit: cover; object-position: var(--pos, 50% 50%);
+  transform: scale(1.001);
+  transition: transform 9s linear;          /* lento avvicinamento sulla foto in primo piano */
+}
+.trip__slide.is-active img { transform: scale(1.07); }
+
+
+/* barra sotto: numero e avanzamento (un segmento per foto); si trascina per scorrere */
+.trip__bar {
+  display: flex; align-items: center; gap: clamp(.75rem, 3vw, 1.25rem);
+  max-width: 40rem; margin: 1.25rem auto 0; padding: 0 var(--gutter);
+}
+.trip__count { flex: none; min-width: 3.6em; font: 400 1.2rem/1 var(--serif); color: var(--accento); text-align: left; }
+.trip__count b { font-weight: 500; }
+
+.trip__dots { flex: 1; display: flex; gap: 5px; margin: 0; padding: 0; list-style: none; touch-action: none; cursor: ew-resize; }
+.trip__dots li { flex: 1; display: flex; }
+.trip__dot {
+  position: relative; flex: 1; height: 2.25rem; margin: 0; padding: 0;
+  border: 0; background: none; cursor: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.trip__dot::before, .trip__dot span {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px;
+  background: rgba(31, 95, 99, .18);
+}
+.trip__dot span { background: var(--accento); transform: scaleX(0); transform-origin: left center; }
+.trip__dot.is-done span { transform: scaleX(1); }
+.trip__dot[aria-current="true"] span { animation: trip-fill var(--dur) linear forwards; }
+.trip.is-paused .trip__dot[aria-current="true"] span { animation-play-state: paused; }
+.trip.is-static .trip__dot[aria-current="true"] span { animation: none; transform: scaleX(1); }
+.trip__dot:focus-visible { outline: 1px solid var(--oro); outline-offset: 2px; }
+@keyframes trip-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+
+.trip__text { max-width: 32rem; margin: clamp(2rem, 6vw, 2.75rem) auto 0; padding: 0 var(--gutter); text-align: center; }
+
+/* la card dell'IBAN segue l'invito: meno spazio sopra */
+.trip + .container .iban-card { margin-top: 2rem; }
+
+
+@media (min-width: 48rem) {
+  .trip { --h: min(34rem, 62vh); --cap: 76vw; }
+  @supports (height: 1svh) { .trip { --h: min(34rem, 62svh); } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trip__slide, .trip__slide.is-active, .trip__slide.is-active img { transform: none; }
+}

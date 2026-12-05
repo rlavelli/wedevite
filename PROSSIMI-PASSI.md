@@ -29,13 +29,25 @@ Il dominio è su **IONOS** (nameserver `ui-dns`). Il 2/11/2026 il sito risponde 
 - [x] In `index.html` portati `og:url` e `og:image` da `https://rlavelli.github.io/wedevite/` a `https://riccardoeluisa.it/`
   (`tools/cifra-iban.mjs` stampa il link da mandare leggendo `og:url`).
 
-## 3. IBAN vero (lo fa l'utente, nel proprio terminale, non nella chat)
+## 3. IBAN vero
 
-- [ ] Solo dopo i passi 1 e 2: `node tools/cifra-iban.mjs`, poi pubblicare `config.js`.
-- Fino ad allora `ibanCifrato` è vuoto e online la sezione regalo non compare.
-- La chiave ricordata dal browser (IndexedDB) vale per un solo dominio: chi apre il link su github.io e poi su
-  `riccardoeluisa.it` deve riaprire il link con la chiave. Per questo il link va generato col dominio definitivo.
-- `privato/` non va mai su GitHub (lo script si ferma se git non lo ignora).
+Dal 5/12/2026 l'IBAN è **in chiaro** (decisione dell'utente): niente cifratura né link con la chiave.
+
+- [ ] Scrivere l'IBAN vero in `config.js` → `regalo.iban` (e l'intestatario). Finché è vuoto, il sito principale
+  non mostra la sezione regalo; la variante Luce mostra un IBAN finto (`IT00 X000 …`) per vedere l'impaginazione.
+- [ ] Quando si sceglie la variante: togliere il ripiego cifrato (`ibanCifrato`, `openIban` in `main.js`,
+  `tools/cifra-iban.mjs`) e il segnaposto nella Luce.
+
+## 3b. Carosello "Prossima tappa: Alaska" (5/12/2026, solo variante Luce)
+
+Nella sezione regalo, tra il testo e la card dell'IBAN: 8 foto da `stats/img/alaska/`, scorrimento automatico
+(5,5 s per foto, pausa con mouse sopra, tocco, fuori schermo o pulsante), sfogliabile col dito, barra di avanzamento.
+Provato in Chrome (computer 1440 px e telefono 390 px emulato). Non provato: Safari iOS, "riduci movimento".
+
+- [ ] **Diritti delle foto:** sono foto prese dal web (alcuni nomi di file citano fotografi e siti).
+  Su un sito pubblico vanno sostituite con foto vostre o con licenza libera (es. Unsplash, Pexels), oppure tenute
+  solo se avete il permesso.
+- [ ] Decidere se portarlo nel sito principale e nelle altre varianti.
 
 ## 4. Contenuti
 

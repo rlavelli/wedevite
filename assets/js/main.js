@@ -394,12 +394,14 @@
     slot('gift-text').textContent = g.testo;
     slot('gift-holder').textContent = g.intestatario;
     slot('gift-reason').textContent = g.causale;
-    // senza la chiave giusta la sezione non compare: chi non ha il link non sa che esiste
+    // IBAN in chiaro se c'è; altrimenti quello cifrato, e senza la chiave giusta la sezione non compare
     var ibanText = '';
-    openIban(g.ibanCifrato).then(function (value) {
+    var showIban = function (value) {
       ibanText = value;
       slot('gift-iban').textContent = value;
-    }, function () { removeSection('regalo'); });
+    };
+    if (g.iban) showIban(g.iban);
+    else openIban(g.ibanCifrato).then(showIban, function () { removeSection('regalo'); });
 
     var feedback = slot('gift-feedback');
     var done = function (ok) {

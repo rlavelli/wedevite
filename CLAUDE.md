@@ -13,9 +13,11 @@ Lavoro in sospeso (dominio, IBAN vero, foto, variante da scegliere): `PROSSIMI-P
 - **Palette "Lago alpino"** (scelta dall'utente): avorio, petrolio `#1F5F63`, salvia, oro tenue, testo `#4A4A48` (mai nero).
   Coerente con l'invito cartaceo (foto del lago Moraine, nomi in corsivo).
 - Sezione regalo **attiva** (l'invito cartaceo la prevede).
-- **IBAN cifrato**, il resto in chiaro (scelta dell'utente: luogo e programma sono già pubblici).
-  AES-GCM con chiave casuale da 128 bit nel link dopo `#`; `tools/cifra-iban.mjs` scrive `regalo.ibanCifrato`.
-  Chiave in `privato/` (fuori da git). Senza chiave la sezione regalo sparisce. Mai l'IBAN in chiaro nel repository.
+- **IBAN in chiaro** (decisione dell'utente del 5/12/2026, niente link speciali): `regalo.iban` in `config.js`.
+  Il vecchio meccanismo cifrato (`regalo.ibanCifrato`, `tools/cifra-iban.mjs`, chiave nel link dopo `#`) resta
+  in `main.js` solo come ripiego quando `iban` è vuoto; si può togliere quando si sceglie la variante.
+- **Carosello del viaggio (Alaska)** nella sezione regalo, per ora solo nella variante Luce:
+  dati in `regalo.viaggio`, codice in `varianti/luce/viaggio.js` e `viaggio.css`, foto `assets/img/alaska-*`.
 
 ## Struttura
 

@@ -13,6 +13,7 @@
   <link rel="preload" href="assets/fonts/pinyon-script-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="varianti/topografica/topografica.css">
+  <link rel="stylesheet" href="varianti/luce/viaggio.css">
   <!-- Variante G: come la F, con le foto nuove (DSC02044 in copertina e nel messaggio, DSC02026 nel conto alla rovescia).
        Ogni punto ha la stessa foto su telefono e computer: cambia solo il ritaglio. -->
   <style>
@@ -185,6 +186,10 @@
         <p class="eyebrow" data-reveal>Regalo</p>
         <h2 class="title" id="gift-title" data-slot="gift-title" data-reveal></h2>
         <p class="lead" data-slot="gift-text" data-reveal></p>
+      </div>
+      <!-- il prossimo viaggio: carosello di foto a tutta larghezza (varianti/luce/viaggio.js, dati in config.js) -->
+      <div class="trip" data-slot="trip" data-reveal></div>
+      <div class="container narrow center">
         <div class="iban-card" data-reveal>
           <dl>
             <dt>Intestatari</dt><dd data-slot="gift-holder"></dd>
@@ -223,10 +228,13 @@
       C.copertina.alt = 'Il lago Moraine al tramonto, con le cime illuminate che si riflettono nell\'acqua turchese';
       C.intro.foto = { src: 'assets/img/luce-ritratto', larghezze: [600, 1200] };
       C.intro.alt = 'Le cime illuminate dal tramonto si riflettono nel lago turchese, tra i pini';
+      // SEGNAPOSTO: finché config.js non ha l'IBAN vero, qui se ne mostra uno finto per vedere la sezione
+      if (!C.regalo.iban) C.regalo.iban = 'IT00 X000 0000 0000 0000 0000 000';
     })(window.WEDDING);
   </script>
   <script src="assets/js/bussola.js"></script>
   <script src="assets/js/main.js"></script>
+  <script src="varianti/luce/viaggio.js"></script>
   <script src="varianti/topografica/topografica.js"></script>
   <script>
     // Sfondo del conto alla rovescia (DSC02026), caricato quando la sezione si avvicina.

@@ -123,10 +123,32 @@ window.WEDDING = {
     titolo: "Un pensiero",
     testo: "La vostra presenza sarà il regalo più bello ma, se lo desiderate, potete contribuire alla nostra prossima avventura.",
     intestatario: "Luisa e Riccardo",              // SEGNAPOSTO
-    // IBAN cifrato: non si scrive qui a mano, lo genera  node tools/cifra-iban.mjs  (vedi README).
-    // Si vede solo aprendo il sito dal link con la chiave; senza, la sezione regalo non compare.
+    // IBAN in chiaro (scelta del 5/12/2026): si vede sul sito, senza link speciali. Gli spazi aiutano a leggerlo,
+    // il pulsante "Copia IBAN" li toglie. Vuoto = sezione regalo nascosta.
+    iban: "",                                       // SEGNAPOSTO
+    // Vecchio IBAN cifrato (tools/cifra-iban.mjs): usato solo se "iban" è vuoto.
     ibanCifrato: "",
-    causale: "Regalo di nozze Luisa e Riccardo"
+    causale: "Regalo di nozze Luisa e Riccardo",
+
+    // Il prossimo viaggio: carosello di foto sopra l'IBAN (per ora solo nella variante "luce").
+    // Foto create con tools/ottimizza-foto.py. rapporto = larghezza / altezza della foto;
+    // posizione = parte della foto che resta visibile quando la cornice la taglia ("orizzontale verticale").
+    viaggio: {
+      attivo: true,
+      etichetta: "Prossima tappa",
+      meta: "Alaska",
+      testo: "Fiordi, ghiacciai, orsi e balene: il viaggio che sogniamo da anni. Se vi va, aiutateci a raggiungerlo.",
+      foto: [
+        { src: "assets/img/alaska-fiordi",          larghezze: [640, 1280, 1920], rapporto: 2.06, posizione: "52% 50%", didascalia: "I fiordi di Kenai",                 alt: "Faraglioni coperti di abeti in un fiordo dall'acqua verde, sotto un cielo di nuvole" },
+        { src: "assets/img/alaska-orso",            larghezze: [640, 1280, 1920], rapporto: 1.5,  posizione: "47% 50%", didascalia: "Un orso bruno sulla riva",          alt: "Un orso bruno cammina nell'acqua bassa, davanti a montagne innevate e a un bosco di abeti" },
+        { src: "assets/img/alaska-megattera-salto", larghezze: [640, 1280, 1920], rapporto: 1.33, posizione: "45% 50%", didascalia: "Una megattera che salta",           alt: "Una megattera esce dall'acqua con un salto, davanti a colline boscose e montagne innevate" },
+        { src: "assets/img/alaska-alce-autunno",    larghezze: [640, 1280],       rapporto: 0.75, posizione: "50% 60%", didascalia: "Un alce tra i colori dell'autunno", alt: "Un alce maschio in una piana di arbusti gialli e arancioni, con le montagne nella nebbia" },
+        { src: "assets/img/alaska-orca",            larghezze: [640, 1280, 1920], rapporto: 1.25, posizione: "40% 50%", didascalia: "Un'orca davanti alla foresta",      alt: "La pinna alta di un'orca che nuota in superficie, davanti a una foresta di abeti" },
+        { src: "assets/img/alaska-orsi",            larghezze: [640, 1280, 1920], rapporto: 1.5,  posizione: "58% 50%", didascalia: "Mamma orsa e il suo cucciolo",      alt: "Un'orsa e il suo cucciolo attraversano un fiume, tra montagne e boschi in autunno" },
+        { src: "assets/img/alaska-alce-fiori",      larghezze: [640, 1280],       rapporto: 0.67, posizione: "50% 55%", didascalia: "Un alce tra i fiori di epilobio",   alt: "Un alce maschio spunta da un prato di fiori rosa, con un abete e la collina alle spalle" },
+        { src: "assets/img/alaska-megattera-coda",  larghezze: [640, 1280],       rapporto: 0.77, posizione: "50% 70%", didascalia: "La coda di una megattera",          alt: "La coda di una megattera si alza dal mare, davanti a una montagna innevata" }
+      ]
+    }
   },
 
   /* --- Piè di pagina e condivisione ------------------------------------ */
