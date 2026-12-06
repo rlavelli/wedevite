@@ -25,7 +25,8 @@ body { margin: 0; padding: 0 0 12mm; font-weight: 300; }
 html:not([data-fronte]) [data-front="topo"],
 html[data-fronte="topo"] [data-front="topo"],
 html[data-fronte="foto"] [data-front="foto"],
-html[data-fronte="petrolio"] [data-front="petrolio"] { display: block; }
+html[data-fronte="petrolio"] [data-front="petrolio"],
+html[data-fronte="mappa"] [data-front="mappa"] { display: block; }
 
 /* --- Foglio ------------------------------------------------------------- */
 .sheet {
@@ -138,6 +139,8 @@ html[data-fronte="petrolio"] [data-front="petrolio"] { display: block; }
 .pfront__bottom { margin-top: auto; display: flex; flex-direction: column; align-items: center; }
 .pfront__rose { --paper: transparent; width: 13mm; margin-bottom: 3mm; color: #E9DAB2; filter: drop-shadow(0 1px 4px rgba(16, 34, 38, .5)); }
 .pfront__place { color: #E9DAB2; }
+/* fronte D: il logo "mondo" (assets/js/logo.js) al posto della rosa, avorio sulle rocce scure */
+.pfront__logo { width: 46mm; margin-bottom: 4mm; color: var(--chiaro); filter: drop-shadow(0 1px 4px rgba(16, 34, 38, .55)); }
 
 /* --- Retro -------------------------------------------------------------- */
 .sheet--back { --bg: var(--fondo-alt); background: var(--bg); color: var(--testo); }

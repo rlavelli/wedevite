@@ -17,7 +17,7 @@
     <p><strong>Invito da stampare</strong> · A5 (148 × 210 mm), fronte e retro.
       Nella finestra di stampa: formato <b>A5</b>, margini <b>Nessuno</b>, <b>Grafica di sfondo</b> attiva, scala 100%.</p>
     <nav class="toolbar__switch" aria-label="Fronte">
-      Fronte: <a href="stampa/index.html?fronte=topo" data-choice="topo">Topografica</a> · <a href="stampa/index.html?fronte=foto" data-choice="foto">Foto</a> · <a href="stampa/index.html?fronte=petrolio" data-choice="petrolio">Foto su petrolio</a>
+      Fronte: <a href="stampa/index.html?fronte=topo" data-choice="topo">Topografica</a> · <a href="stampa/index.html?fronte=foto" data-choice="foto">Foto</a> · <a href="stampa/index.html?fronte=petrolio" data-choice="petrolio">Foto su petrolio</a> · <a href="stampa/index.html?fronte=mappa" data-choice="mappa">Foto con il logo</a>
     </nav>
     <button class="btn" type="button" onclick="window.print()">Stampa</button>
   </div>
@@ -78,6 +78,28 @@
     </div>
   </section>
 
+  <!-- Fronte D: come il C, ma con il logo "mondo" (mappa a linea continua con l'aereo) al posto della rosa -->
+  <section class="sheet sheet--photo sheet--photo-dark sheet--logo" data-front="mappa" aria-label="Fronte con la foto e il logo">
+    <svg class="topo" viewBox="0 0 600 851" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"></svg>
+    <svg class="frame" viewBox="0 0 148 210" aria-hidden="true" focusable="false">
+      <rect class="frame__thin" x="8.2" y="8.2" width="131.6" height="193.6"/>
+      <rect class="frame__bold" x="10" y="10" width="128" height="190"/>
+    </svg>
+    <div class="window">
+    <img class="photo" src="stampa/lago-stampa-1800.jpg" alt="">
+    <div class="photo__veil" aria-hidden="true"></div>
+    <div class="pfront">
+      <p class="pfront__kicker" data-slot="phrase"></p>
+      <p class="pfront__names" data-slot="names-lines"></p>
+      <p class="pfront__date" data-slot="date-dots"></p>
+      <div class="pfront__bottom">
+        <div class="pfront__logo" data-logo="mappa"></div>
+        <p class="pfront__place" data-slot="town"></p>
+      </div>
+    </div>
+    </div>
+  </section>
+
   <!-- Retro: avorio, curve di livello appena accennate ai bordi -->
   <section class="sheet sheet--back" aria-label="Retro">
     <svg class="topo" data-mirror viewBox="0 0 600 851" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"></svg>
@@ -109,6 +131,7 @@
 
   <script src="config.js"></script>
   <script src="assets/js/bussola.js"></script>
+  <script src="assets/js/logo.js"></script>
   <script src="stampa/stampa.js"></script>
 </body>
 </html>

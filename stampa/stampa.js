@@ -11,7 +11,7 @@
   if (!C) return;
 
   /* --- Testi ------------------------------------------------------------- */
-  // fronte scelto: ?fronte=foto / ?fronte=petrolio (o #foto, #petrolio), altrimenti topografico.
+  // fronte scelto: ?fronte=foto / petrolio / mappa (o #foto, #petrolio, #mappa), altrimenti topografico.
   // Il cambio avviene nella pagina, senza ricaricarla: funziona anche aprendo il file dal disco.
   var choices = document.querySelectorAll('[data-choice]');
   function setFront(front) {
@@ -21,7 +21,7 @@
       else a.removeAttribute('aria-current');
     });
   }
-  var asked = /(?:[?&]fronte=|#)(foto|petrolio)\b/.exec(location.search + location.hash);
+  var asked = /(?:[?&]fronte=|#)(foto|petrolio|mappa)\b/.exec(location.search + location.hash);
   setFront(asked ? asked[1] : 'topo');
   choices.forEach(function (a) {
     a.addEventListener('click', function (e) {
