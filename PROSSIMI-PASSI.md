@@ -49,6 +49,17 @@ Provato in Chrome (computer 1440 px e telefono 390 px emulato). Non provato: Saf
   solo se avete il permesso.
 - [ ] Decidere se portarlo nel sito principale e nelle altre varianti.
 
+## 3c. Logo "mondo" al posto della bussola (6/12/2026, solo variante Luce, in prova)
+
+Disegno a linea continua da `stats/img/logo/`, vettorializzato con `tools/traccia-logo.py` → `assets/img/logo-mondo.svg`,
+disegnato da `assets/js/logo.js`: mappa sola sulla copertina chiusa; mappa con "Luisa e Riccardo" in corsivo che la
+attraversa in basso (la linea si interrompe intorno alle lettere) e data tra due filetti sulla mappa aperta e nel piè
+di pagina. L'aereo del percorso atterra sull'aereo del disegno (`data-arrivo`, letto da `topografica.js`).
+Provato in Chrome (computer e telefono emulato). Non provato: Safari iOS (`:has()` serve per nascondere l'aereo all'arrivo).
+
+- [ ] Decidere se tenerlo; se sì, portarlo anche nel sito principale e nell'invito da stampare.
+- [ ] Diritti: se il disegno è preso dal web, serve il permesso o un disegno vostro.
+
 ## 4. Contenuti
 
 - [ ] Completare le voci `SEGNAPOSTO` in `config.js`: orario, programma, informazioni, testo di benvenuto, numeri WhatsApp.

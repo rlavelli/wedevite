@@ -253,11 +253,14 @@
 
     sections.forEach(function (sec) {
       if (!sec.isConnected) return; // sezioni tolte da main.js (es. regalo senza chiave)
-      var box = sec.querySelector('.container').getBoundingClientRect();
+      // dall'inizio del primo contenitore alla fine dell'ultimo: una sezione può averne più d'uno
+      // (nella Luce il regalo ha il carosello a tutta larghezza fra due contenitori)
+      var boxes = sec.querySelectorAll('.container');
+      var box = boxes[0].getBoundingClientRect();
       if (!box.height) return;
       var x = stops.length % 2 ? xR : xL;
       var top = box.top + sy;
-      var bottom = box.bottom + sy;
+      var bottom = boxes[boxes.length - 1].getBoundingClientRect().bottom + sy;
       d += curve(prev, { x: x, y: top }) + ' L' + x + ' ' + bottom;
       var eb = sec.querySelector('.eyebrow');
       var ey = eb ? pageTop(eb) + eb.offsetHeight / 2 : top;
@@ -267,6 +270,14 @@
 
     var mono = monogram.getBoundingClientRect();
     var end = { x: W / 2, y: mono.top + sy - (small ? 1.6 : 2) * rem };
+    // un logo può indicare il suo punto d'arrivo (data-arrivo="x y", frazioni del riquadro; assets/js/logo.js).
+    // Misure senza trasformazioni: la comparsa allo scorrimento sposta il logo di 18px.
+    var arrivo = (monogram.getAttribute('data-arrivo') || '').split(' ').map(Number);
+    if (arrivo.length === 2 && !isNaN(arrivo[0]) && !isNaN(arrivo[1])) {
+      var left = 0;
+      for (var n = monogram; n; n = n.offsetParent) left += n.offsetLeft;
+      end = { x: left + monogram.offsetWidth * arrivo[0], y: pageTop(monogram) + monogram.offsetHeight * arrivo[1] };
+    }
     d += curve(prev, end);
 
     root.setAttribute('width', W);
@@ -447,7 +458,7 @@
     if (state !== 'opening') return;
     state = 'flying';
     var t0 = performance.now(), prevT = t0;
-    var DUR = 3200;
+    var DUR = +cover.getAttribute('data-volo') || 3200; // durata del volo (ms), la pagina può cambiarla
     (function frameMap(now) {
       var t = Math.min(1, (now - t0) / DUR);
       var dt = Math.min(.05, (now - prevT) / 1000 || .016);
@@ -469,13 +480,14 @@
     state = 'leaving';
     cancelAnimationFrame(raf);
     timers.forEach(clearTimeout);
-    // lo zoom va verso la destinazione (se la mappa è già aperta)
+    // lo zoom va verso la fine del percorso (se la mappa è già aperta)
     if (fromOpen) {
       var m = routeSvg.getScreenCTM();
       var r = map.getBoundingClientRect();
       if (m) {
         var pin = routeSvg.createSVGPoint();
-        pin.x = 430; pin.y = 190;
+        var endPt = path.getPointAtLength(len);
+        pin.x = endPt.x; pin.y = endPt.y;
         pin = pin.matrixTransform(m);
         map.style.transformOrigin = (pin.x - r.left).toFixed(0) + 'px ' + (pin.y - r.top).toFixed(0) + 'px';
       }
