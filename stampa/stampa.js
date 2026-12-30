@@ -46,7 +46,7 @@
   slot('names', C.coppia.nome1 + ' e ' + C.coppia.nome2);
   slot('weekday', day.toLocaleDateString('it-IT', { weekday: 'long' }));
   slot('date', day.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }));
-  slot('time', 'ore ' + C.ora);
+  slot('time', 'ore ' + C.ora + (C.arrivo ? ' · accoglienza dalle ' + C.arrivo : ''));
   slot('date-dots', C.data.split('-').reverse().join(' · '));
   document.querySelectorAll('[data-slot="names-lines"]').forEach(function (el) {
     [C.coppia.nome1, 'e', C.coppia.nome2].forEach(function (t, k) {

@@ -280,6 +280,7 @@ a { color: var(--accento); }
 .iban-card dt:first-child { margin-top: 0; }
 .iban-card dd { margin: .4rem 0 0; }
 .iban { font: 400 clamp(.8rem, 3.6vw, 1.15rem)/1.5 var(--sans); color: var(--accento); letter-spacing: .04em; word-spacing: .12em; white-space: nowrap; font-variant-numeric: tabular-nums; user-select: all; -webkit-user-select: all; }
+.iban-card__note { display: block; margin-top: .3rem; font: italic 400 .95rem/1.4 var(--serif); opacity: .8; }
 .iban-card__feedback { min-height: 1.5em; margin: 1rem 0 0; font-size: .9rem; color: var(--accento); }
 
 /* --- Piè di pagina ---------------------------------------------------- */

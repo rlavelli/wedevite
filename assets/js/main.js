@@ -334,74 +334,23 @@
     }
   })();
 
-  /* --- IBAN cifrato ----------------------------------------------------- */
-  // L'IBAN in config.js è cifrato (AES-GCM, tools/cifra-iban.mjs). La chiave è nel link mandato
-  // agli invitati, dopo il # (quella parte non arriva mai al server): si toglie dalla barra degli
-  // indirizzi e si conserva nel browser come chiave non esportabile, per le visite successive.
-  var KEY_IN_LINK = /^#([A-Za-z0-9_-]{22})$/;
-
-  function fromBase64url(text) {
-    var s = text.replace(/-/g, '+').replace(/_/g, '/');
-    while (s.length % 4) s += '=';
-    return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); });
-  }
-
-  function keyStore(value) {
-    return new Promise(function (resolve, reject) {
-      var open = indexedDB.open('invito', 1);
-      open.onupgradeneeded = function () { open.result.createObjectStore('chiavi'); };
-      open.onerror = function () { reject(open.error); };
-      open.onsuccess = function () {
-        var store = open.result.transaction('chiavi', value ? 'readwrite' : 'readonly').objectStore('chiavi');
-        var op = value ? store.put(value, 'iban') : store.get('iban');
-        op.onsuccess = function () { resolve(op.result); };
-        op.onerror = function () { reject(op.error); };
-      };
-    });
-  }
-
-  function openIban(sealed) {
-    var subtle = window.crypto && window.crypto.subtle;
-    var parts = (sealed || '').split('.');
-    if (!subtle || !window.indexedDB || parts.length !== 3 || parts[0] !== 'v1') return Promise.reject(new Error('IBAN non disponibile'));
-    var decrypt = function (key) {
-      if (!key) throw new Error('nessuna chiave');
-      return subtle.decrypt({ name: 'AES-GCM', iv: fromBase64url(parts[1]) }, key, fromBase64url(parts[2]));
-    };
-    var stored = function () { return keyStore().then(decrypt); };
-    var match = KEY_IN_LINK.exec(location.hash);
-    var result;
-    if (match) {
-      history.replaceState(null, '', location.pathname + location.search);
-      result = subtle.importKey('raw', fromBase64url(match[1]), 'AES-GCM', false, ['decrypt']).then(function (key) {
-        // si conserva solo una chiave che ha funzionato; se quella del link è sbagliata si prova quella salvata
-        return decrypt(key).then(function (plain) {
-          keyStore(key).catch(function () {});
-          return plain;
-        });
-      }).catch(stored);
-    } else {
-      result = stored();
-    }
-    return result.then(function (plain) { return new TextDecoder().decode(plain); });
-  }
-
   /* --- Regalo ----------------------------------------------------------- */
   (function gift() {
     var g = C.regalo;
     if (!g || !g.attivo) return removeSection('regalo');
     slot('gift-title').textContent = g.titolo;
     slot('gift-text').textContent = g.testo;
+    // senza IBAN la sezione non compare
+    if (!g.iban) return removeSection('regalo');
     slot('gift-holder').textContent = g.intestatario;
     slot('gift-reason').textContent = g.causale;
-    // IBAN in chiaro se c'è; altrimenti quello cifrato, e senza la chiave giusta la sezione non compare
-    var ibanText = '';
-    var showIban = function (value) {
-      ibanText = value;
-      slot('gift-iban').textContent = value;
-    };
-    if (g.iban) showIban(g.iban);
-    else openIban(g.ibanCifrato).then(showIban, function () { removeSection('regalo'); });
+    if (g.causaleNota && slot('gift-reason')) slot('gift-reason').append(el('small', 'iban-card__note', g.causaleNota));
+    // banca: riga facoltativa (si toglie se manca in config.js o nella pagina)
+    var bank = slot('gift-bank');
+    if (bank && g.banca) bank.textContent = g.banca;
+    else if (bank) { bank.previousElementSibling.remove(); bank.remove(); }
+    var ibanText = g.iban;
+    slot('gift-iban').textContent = g.iban;
 
     var feedback = slot('gift-feedback');
     var done = function (ok) {

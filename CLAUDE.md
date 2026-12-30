@@ -13,11 +13,13 @@ Lavoro in sospeso (dominio, IBAN vero, foto, variante da scegliere): `PROSSIMI-P
 - **Palette "Lago alpino"** (scelta dall'utente): avorio, petrolio `#1F5F63`, salvia, oro tenue, testo `#4A4A48` (mai nero).
   Coerente con l'invito cartaceo (foto del lago Moraine, nomi in corsivo).
 - Sezione regalo **attiva** (l'invito cartaceo la prevede).
-- **IBAN in chiaro** (decisione dell'utente del 5/12/2026, niente link speciali): `regalo.iban` in `config.js`.
-  Il vecchio meccanismo cifrato (`regalo.ibanCifrato`, `tools/cifra-iban.mjs`, chiave nel link dopo `#`) resta
-  in `main.js` solo come ripiego quando `iban` è vuoto; si può togliere quando si sceglie la variante.
-- **Carosello del viaggio (Alaska)** nella sezione regalo, per ora solo nella variante Luce:
-  dati in `regalo.viaggio`, codice in `varianti/luce/viaggio.js` e `viaggio.css`, foto `assets/img/alaska-*`.
+- **Variante Luce = sito principale** (scelta il 30/12/2026): `index.html` è la ex `varianti/luce/`
+  (mappa d'apertura e percorso dell'aereo da `varianti/topografica/`, logo da `assets/js/logo.js`).
+  Il sito principale di prima è in `varianti/originale/`; `/varianti/luce/` rimanda alla radice.
+- **IBAN in chiaro** (decisione dell'utente del 5/12/2026, niente link speciali): `regalo.iban` in `config.js`,
+  con `intestatario` scritto come sul conto, `banca`, `causale` e `causaleNota`. Il meccanismo cifrato è stato tolto il 30/12/2026.
+- **Carosello del viaggio (Alaska)** nella sezione regalo del sito principale:
+  dati in `regalo.viaggio`, codice in `assets/js/viaggio.js` e `assets/css/viaggio.css`, foto `assets/img/alaska-*`.
 
 ## Struttura
 

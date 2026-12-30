@@ -21,16 +21,18 @@ window.WEDDING = {
   /* --- Data e ora ------------------------------------------------------ */
   // Formato data: AAAA-MM-GG    Formato ora: HH:MM (ora italiana)
   data: "2027-06-11",
-  ora: "16:00",              // SEGNAPOSTO: orario della cerimonia
-  durataOre: 9,              // durata dell'evento nel calendario (.ics)
+  ora: "12:00",              // inizio della cerimonia
+  arrivo: "11:00",           // da che ora sono attesi gli invitati (invito da stampare; "" per toglierlo)
+  durataOre: 12,             // durata dell'evento nel calendario (.ics): fino a mezzanotte
 
   /* --- Copertina ------------------------------------------------------- */
   copertina: {
     frase: "Ci sposiamo!",
     // Foto: percorso senza "-800.webp"; le larghezze sono quelle create da tools/ottimizza-foto.py
-    fotoVerticale:   { src: "assets/img/lago-verticale",   larghezze: [800, 1200] },  // smartphone
-    fotoOrizzontale: { src: "assets/img/lago-orizzontale", larghezze: [1200, 1920] }, // tablet e computer
-    alt: "Il lago Moraine tra le montagne, con acqua turchese e pini in primo piano"
+    // Foto DSC02044 (variante Luce): intera in verticale su telefono, ritaglio 3:2 su computer
+    fotoVerticale:   { src: "assets/img/luce-verticale",   larghezze: [800, 1200, 1800] },  // smartphone
+    fotoOrizzontale: { src: "assets/img/luce-orizzontale", larghezze: [1200, 1920, 2560] }, // tablet e computer
+    alt: "Il lago Moraine al tramonto, con le cime illuminate che si riflettono nell'acqua turchese"
   },
 
   /* --- Il nostro matrimonio (messaggio agli invitati) ------------------ */
@@ -42,8 +44,8 @@ window.WEDDING = {
       "Ci farebbe felici avervi accanto nel giorno in cui diremo il nostro sì: una giornata semplice, tra le persone che amiamo, da vivere senza fretta."
     ],
     firma: "Luisa e Riccardo",
-    foto: { src: "assets/img/lago-orizzontale", larghezze: [1200, 1920] },
-    alt: "Il lago tra i pini sotto un cielo di nuvole"
+    foto: { src: "assets/img/luce-ritratto", larghezze: [600, 1200] },   // DSC02044 ritagliata 4:5
+    alt: "Le cime illuminate dal tramonto si riflettono nel lago turchese, tra i pini"
   },
 
   /* --- Conto alla rovescia --------------------------------------------- */
@@ -62,8 +64,9 @@ window.WEDDING = {
       nome: "Trattoria Il Portico",
       indirizzo: "Via Luciano Manara, Monticello Brianza (LC)",
       orari: [
-        { ora: "16:00", cosa: "Cerimonia" },   // SEGNAPOSTO
-        { ora: "17:30", cosa: "Ricevimento" }  // SEGNAPOSTO
+        { ora: "11:00", cosa: "Arrivo degli invitati" },
+        { ora: "12:00", cosa: "Cerimonia" },
+        { ora: "13:00", cosa: "Ricevimento" }
       ],
       mapsLink: "",
       // parcheggio per gli ospiti: una riga sotto il luogo, con il link al punto su Google Maps (null per toglierlo)
@@ -77,12 +80,11 @@ window.WEDDING = {
   programma: {
     attivo: true,
     titolo: "Il programma",
-    // SEGNAPOSTO
     tappe: [
-      { ora: "16:00", titolo: "Cerimonia", testo: "Il nostro sì." },
-      { ora: "17:30", titolo: "Aperitivo", testo: "Un brindisi all'aperto." },
-      { ora: "19:30", titolo: "Cena",      testo: "A tavola tutti insieme." },
-      { ora: "22:30", titolo: "Festa",     testo: "Si balla!" }
+      { ora: "12:00", titolo: "Cerimonia",                testo: "Il nostro sì. Vi aspettiamo dalle 11." },
+      { ora: "13:00", titolo: "Aperitivo",                testo: "Un brindisi all'aperto." },
+      { ora: "16:00", titolo: "Pranzo",                   testo: "A tavola tutti insieme." },
+      { ora: "20:00", titolo: "Taglio della torta e festa", testo: "Si balla!" }
     ]
   },
 
@@ -122,15 +124,16 @@ window.WEDDING = {
     attivo: true,
     titolo: "Un pensiero",
     testo: "La vostra presenza sarà il regalo più bello ma, se lo desiderate, potete contribuire alla nostra prossima avventura.",
-    intestatario: "Luisa e Riccardo",              // SEGNAPOSTO
+    // Intestazione come sul conto (la banca di chi paga controlla che il nome corrisponda all'IBAN)
+    intestatario: "Lavelli Riccardo e Carminati Luisa",
     // IBAN in chiaro (scelta del 5/12/2026): si vede sul sito, senza link speciali. Gli spazi aiutano a leggerlo,
     // il pulsante "Copia IBAN" li toglie. Vuoto = sezione regalo nascosta.
-    iban: "",                                       // SEGNAPOSTO
-    // Vecchio IBAN cifrato (tools/cifra-iban.mjs): usato solo se "iban" è vuoto.
-    ibanCifrato: "",
+    iban: "IT51 T030 1503 2000 0000 3866 364",
+    banca: "Fineco",
     causale: "Regalo di nozze Luisa e Riccardo",
+    causaleNota: "aggiungete i vostri nomi, così sapremo chi ringraziare",   // riga piccola sotto la causale ("" per toglierla)
 
-    // Il prossimo viaggio: carosello di foto sopra l'IBAN (per ora solo nella variante "luce").
+    // Il prossimo viaggio: carosello di foto sopra l'IBAN (sito principale; le altre varianti non lo mostrano).
     // Foto create con tools/ottimizza-foto.py. rapporto = larghezza / altezza della foto;
     // posizione = parte della foto che resta visibile quando la cornice la taglia ("orizzontale verticale").
     viaggio: {
@@ -139,14 +142,14 @@ window.WEDDING = {
       meta: "Alaska",
       testo: "Fiordi, ghiacciai, orsi e balene: il viaggio che sogniamo da anni. Se vi va, aiutateci a raggiungerlo.",
       foto: [
-        { src: "assets/img/alaska-fiordi",          larghezze: [640, 1280, 1920], rapporto: 2.06, posizione: "52% 50%", didascalia: "I fiordi di Kenai",                 alt: "Faraglioni coperti di abeti in un fiordo dall'acqua verde, sotto un cielo di nuvole" },
         { src: "assets/img/alaska-orso",            larghezze: [640, 1280, 1920], rapporto: 1.5,  posizione: "47% 50%", didascalia: "Un orso bruno sulla riva",          alt: "Un orso bruno cammina nell'acqua bassa, davanti a montagne innevate e a un bosco di abeti" },
-        { src: "assets/img/alaska-megattera-salto", larghezze: [640, 1280, 1920], rapporto: 1.33, posizione: "45% 50%", didascalia: "Una megattera che salta",           alt: "Una megattera esce dall'acqua con un salto, davanti a colline boscose e montagne innevate" },
-        { src: "assets/img/alaska-alce-autunno",    larghezze: [640, 1280],       rapporto: 0.75, posizione: "50% 60%", didascalia: "Un alce tra i colori dell'autunno", alt: "Un alce maschio in una piana di arbusti gialli e arancioni, con le montagne nella nebbia" },
         { src: "assets/img/alaska-orca",            larghezze: [640, 1280, 1920], rapporto: 1.25, posizione: "40% 50%", didascalia: "Un'orca davanti alla foresta",      alt: "La pinna alta di un'orca che nuota in superficie, davanti a una foresta di abeti" },
+        { src: "assets/img/alaska-alce-autunno",    larghezze: [640, 1280],       rapporto: 0.75, posizione: "50% 60%", didascalia: "Un alce tra i colori dell'autunno", alt: "Un alce maschio in una piana di arbusti gialli e arancioni, con le montagne nella nebbia" },
+        { src: "assets/img/alaska-megattera-salto", larghezze: [640, 1280, 1920], rapporto: 1.33, posizione: "45% 50%", didascalia: "Una megattera che salta",           alt: "Una megattera esce dall'acqua con un salto, davanti a colline boscose e montagne innevate" },
         { src: "assets/img/alaska-orsi",            larghezze: [640, 1280, 1920], rapporto: 1.5,  posizione: "58% 50%", didascalia: "Mamma orsa e il suo cucciolo",      alt: "Un'orsa e il suo cucciolo attraversano un fiume, tra montagne e boschi in autunno" },
         { src: "assets/img/alaska-alce-fiori",      larghezze: [640, 1280],       rapporto: 0.67, posizione: "50% 55%", didascalia: "Un alce tra i fiori di epilobio",   alt: "Un alce maschio spunta da un prato di fiori rosa, con un abete e la collina alle spalle" },
-        { src: "assets/img/alaska-megattera-coda",  larghezze: [640, 1280],       rapporto: 0.77, posizione: "50% 70%", didascalia: "La coda di una megattera",          alt: "La coda di una megattera si alza dal mare, davanti a una montagna innevata" }
+        { src: "assets/img/alaska-megattera-coda",  larghezze: [640, 1280],       rapporto: 0.77, posizione: "50% 70%", didascalia: "La coda di una megattera",          alt: "La coda di una megattera si alza dal mare, davanti a una montagna innevata" },
+        { src: "assets/img/alaska-fiordi",          larghezze: [640, 1280, 1920], rapporto: 2.06, posizione: "52% 50%", didascalia: "I fiordi di Kenai",                 alt: "Faraglioni coperti di abeti in un fiordo dall'acqua verde, sotto un cielo di nuvole" }
       ]
     }
   },

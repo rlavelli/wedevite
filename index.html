@@ -9,7 +9,6 @@
   <!-- =====================================================================
        ANTEPRIMA SU WHATSAPP (Open Graph)
        WhatsApp non legge config.js: titolo, descrizione e immagine vanno scritti qui.
-       Se in futuro userai un dominio tuo, cambia l'indirizzo in og:url e og:image.
        ===================================================================== -->
   <title>Luisa e Riccardo · 11 giugno 2027</title>
   <meta name="description" content="Ci sposiamo! Venerdì 11 giugno 2027, Trattoria Il Portico, Monticello Brianza.">
@@ -27,9 +26,120 @@
   <link rel="preload" href="assets/fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/pinyon-script-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
-  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="varianti/topografica/topografica.css">
+  <link rel="stylesheet" href="assets/css/viaggio.css?v=3">
+  <!-- Sito principale = variante G "Luce" (scelta il 30/12/2026): mappa d'apertura topografica col logo "mondo",
+       foto DSC02044 in copertina e nel messaggio, DSC02026 nel conto alla rovescia.
+       Mappa e percorso dell'aereo: varianti/topografica/ (condivisi con la variante F). -->
+  <style>
+    /* sfondo del conto alla rovescia: una foto diversa dalla copertina (la carica lo script in fondo) */
+    .section--countdown { background-image: var(--luce-countdown-bg, none); }
+    /* centratura ottica dei nomi in corsivo (foto e copertina della mappa): il Pinyon pende a destra e il peso
+       delle minuscole di "Luisa" e "Riccardo" cade circa 0,12em a destra del centro (misurato sui pixel);
+       si spostano a sinistra le due parole, la "e" (corpo .5em) resta dov'è */
+    .hero__names, .map__names { position: relative; left: -.12em; }
+    .hero__names .amp, .map__names .amp { position: relative; left: .24em; }
+    /* logo "mondo" (assets/js/logo.js) al posto della bussola: è largo e basso, serve più spazio */
+    .map__emblem--logo { width: clamp(7rem, 62cqw, 11rem); margin-bottom: 1.4rem; }
+    .footer__seal--logo { width: min(22rem, 84vw); margin-bottom: 1.75rem; }
+    /* sulla mappa d'apertura vola l'aereo del logo: pieno come nel disegno (topografica.css lo riempie di petrolio) */
+    .mr-plane [data-logo] path { fill: currentColor; }
+    /* l'aereo del percorso atterra sull'aereo del disegno e lascia il posto a quello */
+    .route__plane { transition: opacity .6s var(--ease); }
+    body:has(.footer__seal--logo.is-arrived) .route__plane { opacity: 0; }
+  </style>
+  <script>
+    // La mappa d'apertura compare una volta per sessione (con ?mappa sempre);
+    // con "riduci movimento" non compare.
+    (function (h) {
+      h.classList.add('js');
+      var show = /[?&]mappa\b/.test(location.search);
+      try { show = show || !sessionStorage.getItem('topografica-mappa'); } catch (e) { show = true; }
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) show = false;
+      h.classList.add(show ? 'map-pending' : 'map-seen');
+    })(document.documentElement);
+  </script>
 </head>
 <body>
+  <!-- Mappa d'apertura in stile topografico (curve di livello avorio su petrolio): chiusa a libro,
+       si apre toccandola; il percorso si disegna, l'aereo arriva a destinazione e la mappa
+       si allontana scoprendo la copertina -->
+  <div class="mapcover" id="mapcover" data-volo="5200">
+    <div class="map">
+      <div class="map__panel map__panel--l" aria-hidden="true">
+        <svg class="map__art" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" focusable="false">
+          <g id="map-art">
+            <defs>
+              <radialGradient id="mt-vignette" cx="50%" cy="45%" r="70%">
+                <stop offset="0" stop-color="#2A7276" stop-opacity=".55"/>
+                <stop offset=".6" stop-color="#1F5F63" stop-opacity="0"/>
+                <stop offset="1" stop-color="#123B3E" stop-opacity=".75"/>
+              </radialGradient>
+            </defs>
+            <rect class="mt-sea" width="600" height="600"/>
+            <rect width="600" height="600" fill="url(#mt-vignette)"/>
+            <!-- curve di livello: le disegna topografica.js (stesso disegno a ogni visita) -->
+            <image class="map-topo" x="0" y="0" width="600" height="600" preserveAspectRatio="none"/>
+            <!-- logo "mondo" grande al centro, con iniziali e data (assets/js/logo.js), su un alone scuro sfumato.
+                 Il suo aereo non si vede: ne vola una copia (#map-plane), che parte esattamente da lì.
+                 Misure: logo largo 300 (x 150-450), alto 236 (y 162-398), centrato un po' in alto perché stia
+                 dentro il cuore; su telefono si vede la striscia x 60-540, su computer la striscia y 100-500 -->
+            <defs>
+              <radialGradient id="mt-halo">
+                <stop offset="0" stop-color="#123B3E" stop-opacity=".6"/>
+                <stop offset=".65" stop-color="#123B3E" stop-opacity=".45"/>
+                <stop offset="1" stop-color="#123B3E" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <g class="ma-compass" transform="translate(300 280)">
+              <ellipse class="ma-compass-halo" rx="250" ry="215" style="fill:url(#mt-halo)"/>
+              <g data-logo="timbro" data-logo-aereo="in-volo" transform="scale(.75)" style="color:#FFFDF9"></g>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="map__panel map__panel--r" aria-hidden="true">
+        <div class="map__face map__face--front">
+          <!-- copia del disegno di sinistra, fatta da topografica.js: con <use> Safari su iPhone
+               non mostrava l'immagine delle curve di livello -->
+          <svg class="map__art" id="map-art-copy" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" focusable="false"></svg>
+        </div>
+        <div class="map__face map__face--back">
+          <div class="map__topo" aria-hidden="true"></div>
+          <div class="map__cover">
+            <p class="map__kicker">Itinerario di nozze</p>
+            <div class="map__emblem map__emblem--logo" data-logo="mappa"></div>
+            <p class="map__names" data-cover="names"></p>
+            <p class="map__date" data-cover="date"></p>
+          </div>
+        </div>
+      </div>
+      <!-- volo: un cuore simmetrico attorno al mondo (lobi: archi di raggio 78 con centro in 160,190 e 440,190;
+           punta in 300,497), dall'aereo del logo fino all'incavo al centro: l'ultimo tratto è lo specchio della scia
+           del logo (dall'aereo all'Europa), così le due metà del cuore sono uguali. Poi la mappa si apre con lo zoom
+           verso quel punto -->
+      <svg class="map__route" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <defs>
+          <mask id="map-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="600">
+            <path id="map-mask-path" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"
+                  d="M300 174.2A110 110 0 0 1 503.4 257.6C472.6 342.2 363 426.1 300 490C237 426.1 127.4 342.2 96.6 257.6A110 110 0 0 1 300 174.2"/>
+          </mask>
+        </defs>
+        <path class="mr-ghost" d="M300 174.2A110 110 0 0 1 503.4 257.6C472.6 342.2 363 426.1 300 490C237 426.1 127.4 342.2 96.6 257.6A110 110 0 0 1 300 174.2"/>
+        <path class="mr-route" id="map-path" mask="url(#map-mask)"
+              d="M300 174.2A110 110 0 0 1 503.4 257.6C472.6 342.2 363 426.1 300 490C237 426.1 127.4 342.2 96.6 257.6A110 110 0 0 1 300 174.2"/>
+        <!-- tappe e nome del paese servono a topografica.js, qui restano nascosti -->
+        <g id="map-stops" style="display:none"></g>
+        <text class="mr-dest" data-cover="town" style="display:none"></text>
+        <g id="map-plane" transform="translate(300 174.2)"><g class="mr-plane">
+          <g data-logo="aereo" transform="scale(.75)" style="color:#FFFDF9"></g>
+        </g></g>
+      </svg>
+    </div>
+    <button class="mapcover__btn" type="button" aria-label="Apri l'invito"></button>
+    <p class="mapcover__hint" aria-hidden="true">Tocca la mappa per aprirla</p>
+  </div>
+
   <a class="skip-link" href="#intro">Vai al contenuto</a>
 
   <header class="hero" id="hero">
@@ -40,6 +150,7 @@
       <h1 class="hero__names" data-slot="hero-names"></h1>
       <p class="hero__date" data-slot="hero-date"></p>
     </div>
+    <!-- la linea di scorrimento qui è nascosta: al suo posto parte il percorso con l'aereo -->
     <a class="hero__scroll" href="#intro" aria-label="Scorri verso il basso">
       <span class="hero__scroll-line" aria-hidden="true"></span>
     </a>
@@ -53,8 +164,7 @@
           <h2 class="title" id="intro-title" data-slot="intro-title" data-reveal></h2>
           <div class="ornament" aria-hidden="true" data-reveal></div>
           <div class="prose" data-slot="intro-text"></div>
-          <!-- al posto della firma, il timbro con la bussola (assets/js/bussola.js) -->
-          <div class="intro__stamp" data-bussola="timbro" data-reveal></div>
+          <p class="signature" data-slot="intro-signature" data-reveal></p>
         </div>
         <figure class="intro__photo" data-slot="intro-photo" data-reveal></figure>
       </div>
@@ -112,10 +222,15 @@
         <p class="eyebrow" data-reveal>Regalo</p>
         <h2 class="title" id="gift-title" data-slot="gift-title" data-reveal></h2>
         <p class="lead" data-slot="gift-text" data-reveal></p>
+      </div>
+      <!-- il prossimo viaggio: carosello di foto a tutta larghezza (assets/js/viaggio.js, dati in config.js) -->
+      <div class="trip" data-slot="trip" data-reveal></div>
+      <div class="container narrow center">
         <div class="iban-card" data-reveal>
           <dl>
             <dt>Intestatari</dt><dd data-slot="gift-holder"></dd>
             <dt>IBAN</dt><dd class="iban" data-slot="gift-iban"></dd>
+            <dt>Banca</dt><dd data-slot="gift-bank"></dd>
             <dt>Causale</dt><dd data-slot="gift-reason"></dd>
           </dl>
           <button class="btn" type="button" data-action="copy-iban">Copia IBAN</button>
@@ -127,8 +242,8 @@
 
   <footer class="footer">
     <div class="container center">
-      <!-- sigillo con iniziali e data (assets/js/bussola.js): sostituisce monogramma e data -->
-      <div class="footer__seal" data-bussola="sigillo" data-reveal></div>
+      <!-- logo "mondo" con iniziali e data: l'aereo del percorso atterra sull'aereo del disegno -->
+      <div class="footer__monogram footer__seal footer__seal--logo" data-logo="sigillo" data-reveal></div>
       <p class="footer__names" data-slot="footer-names" data-reveal></p>
       <p class="footer__thanks" data-slot="footer-thanks" data-reveal></p>
       <div class="actions" data-reveal>
@@ -140,7 +255,28 @@
   <noscript><p class="noscript">Per vedere l'invito attiva JavaScript nel browser.</p></noscript>
 
   <script src="config.js"></script>
-  <script src="assets/js/bussola.js"></script>
+  <script src="assets/js/logo.js?v=5"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/viaggio.js?v=3"></script>
+  <script src="varianti/topografica/topografica.js?v=4"></script>
+  <script>
+    // Sfondo del conto alla rovescia (DSC02026), caricato quando la sezione si avvicina.
+    // main.js prepara --countdown-bg con la foto della copertina: qui non viene usata.
+    (function () {
+      var section = document.getElementById('countdown');
+      var foto = { src: 'assets/img/luce-sfondo-orizzontale', larghezze: [1200, 1920] };
+      function load() {
+        var w = foto.larghezze;
+        var size = window.innerWidth * (window.devicePixelRatio || 1) > w[0] ? w[w.length - 1] : w[0];
+        var abs = new URL(foto.src + '-' + size + '.webp', document.baseURI).href;
+        section.style.setProperty('--luce-countdown-bg', 'url("' + abs + '")');
+      }
+      if (!('IntersectionObserver' in window)) return load();
+      var io = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) { load(); io.disconnect(); }
+      }, { rootMargin: '600px 0px' });
+      io.observe(section);
+    })();
+  </script>
 </body>
 </html>

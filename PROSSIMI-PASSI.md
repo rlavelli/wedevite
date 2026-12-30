@@ -1,6 +1,6 @@
 # Prossimi passi
 
-Aggiornato al 2/11/2026. In ordine: ogni passo dipende da quelli prima.
+Aggiornato al 30/12/2026. In ordine: ogni passo dipende da quelli prima.
 
 ## 1. Dominio `riccardoeluisa.it`
 
@@ -33,12 +33,12 @@ Il dominio è su **IONOS** (nameserver `ui-dns`). Il 2/11/2026 il sito risponde 
 
 Dal 5/12/2026 l'IBAN è **in chiaro** (decisione dell'utente): niente cifratura né link con la chiave.
 
-- [ ] Scrivere l'IBAN vero in `config.js` → `regalo.iban` (e l'intestatario). Finché è vuoto, il sito principale
-  non mostra la sezione regalo; la variante Luce mostra un IBAN finto (`IT00 X000 …`) per vedere l'impaginazione.
-- [ ] Quando si sceglie la variante: togliere il ripiego cifrato (`ibanCifrato`, `openIban` in `main.js`,
-  `tools/cifra-iban.mjs`) e il segnaposto nella Luce.
+- [x] IBAN vero (Fineco, controllato con le cifre di controllo) e intestazione come sul conto, in `config.js` → `regalo` (30/12/2026).
+  Causale "Regalo di nozze Luisa e Riccardo" con la nota "aggiungete i vostri nomi, così sapremo chi ringraziare".
+- [x] Tolti il ripiego cifrato (`ibanCifrato`, `openIban`, `tools/cifra-iban.mjs`) e l'IBAN finto della Luce.
+- [ ] Provare la copia dell'IBAN su un telefono vero e un bonifico di prova (verifica del nome del beneficiario).
 
-## 3b. Carosello "Prossima tappa: Alaska" (5/12/2026, solo variante Luce)
+## 3b. Carosello "Prossima tappa: Alaska" (5/12/2026, ora nel sito principale)
 
 Nella sezione regalo, tra il testo e la card dell'IBAN: 8 foto da `stats/img/alaska/`, scorrimento automatico
 (5,5 s per foto, pausa con mouse sopra, tocco, fuori schermo o pulsante), sfogliabile col dito, barra di avanzamento.
@@ -47,7 +47,8 @@ Provato in Chrome (computer 1440 px e telefono 390 px emulato). Non provato: Saf
 - [ ] **Diritti delle foto:** sono foto prese dal web (alcuni nomi di file citano fotografi e siti).
   Su un sito pubblico vanno sostituite con foto vostre o con licenza libera (es. Unsplash, Pexels), oppure tenute
   solo se avete il permesso.
-- [ ] Decidere se portarlo nel sito principale e nelle altre varianti.
+- [x] Nel sito principale dal 30/12/2026. Ordine delle foto: orso, orca, alce in autunno, megattera che salta,
+  orsa col cucciolo, alce tra i fiori, coda di megattera, fiordi.
 
 ## 3c. Logo "mondo" al posto della bussola (6/12/2026, solo variante Luce, in prova)
 
@@ -57,12 +58,13 @@ attraversa in basso (la linea si interrompe intorno alle lettere) e data tra due
 di pagina. L'aereo del percorso atterra sull'aereo del disegno (`data-arrivo`, letto da `topografica.js`).
 Provato in Chrome (computer e telefono emulato). Non provato: Safari iOS (`:has()` serve per nascondere l'aereo all'arrivo).
 
-- [ ] Decidere se tenerlo; se sì, portarlo anche nel sito principale e nell'invito da stampare.
+- [x] Tenuto: è nel sito principale e nel fronte "Foto con il logo" dell'invito da stampare.
 - [ ] Diritti: se il disegno è preso dal web, serve il permesso o un disegno vostro.
 
 ## 4. Contenuti
 
-- [ ] Completare le voci `SEGNAPOSTO` in `config.js`: orario, programma, informazioni, testo di benvenuto, numeri WhatsApp.
+- [x] Orario e programma (30/12/2026): invitati dalle 11, cerimonia 12, aperitivo 13, pranzo 16, taglio della torta e festa 20.
+- [ ] Completare le voci `SEGNAPOSTO` rimaste in `config.js`: testo di benvenuto, numeri WhatsApp.
 
 ## 5. Qualità della foto di copertina (proposta fatta, non applicata)
 
@@ -72,7 +74,8 @@ Provato in Chrome (computer e telefono emulato). Non provato: Safari iOS (`:has(
 
 ## 6. Scelta della variante
 
-- [ ] Provare A, B, C, D, E, F da `/varianti/` (anche su iPhone/Safari) e decidere quale diventa il sito principale.
+- [x] **Scelta la G · Luce** (30/12/2026): ora è `index.html`. Il sito principale di prima è in `/varianti/originale/`,
+  `/varianti/luce/` rimanda alla radice. Da provare su iPhone/Safari.
 - E (itinerario, 13/11/2026): la mappa d'apertura compare una volta per sessione (`?mappa` la forza);
   provata solo in Chrome (telefono emulato e computer). Da provare: Safari iOS (piega 3D della mappa), "riduci movimento".
 - F (topografica, 14/11/2026): come la E, con curve di livello generate nel browser (seme fisso) e aereo
@@ -96,7 +99,8 @@ centrata in un bordo bianco caldo di 12 mm con le curve di livello in petrolio, 
 intorno alla foto; velo petrolio sulle nuvole chiare per leggere nomi e data.
 Provato in Chrome headless (PDF A5 di 2 pagine, QR decodificato); non ancora stampato su carta.
 
-- [ ] Scegliere il fronte; aggiornare orario e programma in `config.js` prima di stampare.
+- [ ] Scegliere il fronte (in lavorazione: `?fronte=mappa`, "Foto con il logo"). Orario e programma aggiornati il 30/12/2026;
+  sul retro "ore 12:00 · accoglienza dalle 11:00" (campo `arrivo` in `config.js`). Provato in Chrome, non stampato.
 - [ ] Per una tipografia: aggiungere 3 mm di margine al vivo (da chiedere alla tipografia).
 
 ## 7. Fuori da questo repository
