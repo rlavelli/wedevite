@@ -83,7 +83,7 @@ window.WEDDING = {
     tappe: [
       { ora: "12:00", titolo: "Cerimonia",                testo: "Il nostro sì. Vi aspettiamo dalle 11." },
       { ora: "13:00", titolo: "Aperitivo",                testo: "Un brindisi all'aperto." },
-      { ora: "16:00", titolo: "Pranzo",                   testo: "A tavola tutti insieme." },
+      { ora: "14:30", titolo: "Pranzo",                   testo: "A tavola tutti insieme." },
       { ora: "20:00", titolo: "Taglio della torta e festa", testo: "Si balla!" }
     ]
   },
