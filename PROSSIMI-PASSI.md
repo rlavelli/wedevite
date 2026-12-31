@@ -64,7 +64,8 @@ Provato in Chrome (computer e telefono emulato). Non provato: Safari iOS (`:has(
 ## 4. Contenuti
 
 - [x] Orario e programma (30/12/2026): invitati dalle 11, cerimonia 12, aperitivo 13, pranzo 14:30, taglio della torta e festa 20.
-- [ ] Completare le voci `SEGNAPOSTO` rimaste in `config.js`: testo di benvenuto, numeri WhatsApp.
+- [x] Testo di benvenuto ("Una nuova avventura!", 31/12/2026).
+- [ ] Completare le voci `SEGNAPOSTO` rimaste in `config.js`: numeri WhatsApp.
 
 ## 5. Qualità della foto di copertina (proposta fatta, non applicata)
 

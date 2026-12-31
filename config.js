@@ -37,11 +37,12 @@ window.WEDDING = {
 
   /* --- Il nostro matrimonio (messaggio agli invitati) ------------------ */
   intro: {
-    titolo: "Il nostro matrimonio",
-    // Ogni elemento è un paragrafo. SEGNAPOSTO
+    titolo: "Una nuova avventura!",
+    // Ogni elemento è un paragrafo. Il saluto "Cari parenti e amici" è la riga piccola sopra il titolo, in index.html.
     paragrafi: [
-      "Dopo tanti sentieri percorsi insieme, abbiamo deciso di intraprendere il più bello.",
-      "Ci farebbe felici avervi accanto nel giorno in cui diremo il nostro sì: una giornata semplice, tra le persone che amiamo, da vivere senza fretta."
+      "Insieme abbiamo esplorato luoghi meravigliosi, raggiunto mete inaspettate e percorso sentieri verso panorami mozzafiato.",
+      "Ora ci aspetta un’avventura speciale: il nostro matrimonio!",
+      "Non vediamo l’ora di festeggiare insieme!"
     ],
     firma: "Luisa e Riccardo",
     foto: { src: "assets/img/luce-ritratto", larghezze: [600, 1200] },   // DSC02044 ritagliata 4:5
