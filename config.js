@@ -22,7 +22,7 @@ window.WEDDING = {
   // Formato data: AAAA-MM-GG    Formato ora: HH:MM (ora italiana)
   data: "2027-06-11",
   ora: "12:00",              // inizio della cerimonia
-  arrivo: "11:00",           // da che ora sono attesi gli invitati (invito da stampare; "" per toglierlo)
+  arrivo: "11:00",           // da che ora sono attesi gli invitati (sotto la data nell'invito da stampare; "" per toglierlo)
   durataOre: 12,             // durata dell'evento nel calendario (.ics): fino a mezzanotte
 
   /* --- Copertina ------------------------------------------------------- */

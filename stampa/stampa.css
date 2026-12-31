@@ -98,8 +98,8 @@ html[data-fronte="mappa"] [data-front="mappa"] { display: block; }
 .sheet--photo .tp-grid { stroke-opacity: .05; stroke-width: .7; }
 .sheet--photo .tp-crater { stroke-opacity: .2; stroke-width: .6; }
 /* finestra della foto: 12 mm di bordo su ogni lato */
-.window { position: absolute; inset: 12mm; overflow: hidden; background: var(--accento); }
-.frame { position: absolute; inset: 0; width: 100%; height: 100%; }
+.window { position: absolute; inset: calc(12mm + var(--vivo, 0mm)); overflow: hidden; background: var(--accento); }
+.frame { position: absolute; top: var(--vivo, 0mm); left: var(--vivo, 0mm); width: calc(100% - 2 * var(--vivo, 0mm)); height: calc(100% - 2 * var(--vivo, 0mm)); }
 .frame rect { fill: none; stroke: var(--accento); }
 .frame__bold { stroke-width: .6; }
 .frame__thin { stroke-width: .2; }
@@ -142,27 +142,34 @@ html[data-fronte="mappa"] [data-front="mappa"] { display: block; }
 /* fronte D: il logo "mondo" (assets/js/logo.js) al posto della rosa, avorio sulle rocce scure */
 .pfront__logo { width: 46mm; margin-bottom: 4mm; color: var(--chiaro); filter: drop-shadow(0 1px 4px rgba(16, 34, 38, .55)); }
 
+/* In stampa (e quindi nel PDF) niente ombre sfumate su testo e disegni: i lettori PDF le disegnano come
+   riquadri scuri (iPhone) o le ignorano. Il velo sopra la foto resta quello di sempre: più scuro coprirebbe la foto. */
+@media print {
+  .pfront { text-shadow: none; }
+  .pfront__rose, .pfront__logo { filter: none; }
+}
+
 /* --- Retro -------------------------------------------------------------- */
 .sheet--back { --bg: var(--fondo-alt); background: var(--bg); color: var(--testo); }
-.sheet--back .topo {
-  color: var(--salvia);
-  /* curve solo verso i bordi: il centro resta pulito per il testo */
-  -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 55%, #000 100%);
-          mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 55%, #000 100%);
-}
-.sheet--back .tp-min { stroke-opacity: .45; stroke-width: .7; }
-.sheet--back .tp-maj { stroke-opacity: .8; stroke-width: 1.1; }
-.sheet--back .tp-grid, .sheet--back .tp-crater { stroke-opacity: 0; }
+.sheet--back .topo { color: var(--salvia); }
+/* curve solo verso i bordi: la sfumatura è nell'opacità di ogni tratto (stampa.js), non in un velo o una maschera */
+.sheet--back .tpb-min { stroke-width: .7; }
+.sheet--back .tpb-maj { stroke-width: 1.1; }
 
 .back {
   position: relative; z-index: 1; height: 100%;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding: 14mm 16mm; text-align: center;
+  /* in basso .8 mm in più: compensa lo spazio sopra la prima riga, così i margini della parte stampata sono uguali */
+  padding: 14mm 16mm 14.8mm; text-align: center;
 }
 .back p { margin: 0; }
+/* testi più grandi (?testi=110 / 120): ogni blocco del retro si ingrandisce con le sue spaziature, il foglio no */
+.back > * { zoom: var(--testi, 1); }
 /* numeri allineati di Cormorant (di base sono "all'antica": l'11 sembra II) */
 .back, .back * { font-feature-settings: "lnum" 1; }
 .back .ornament { margin: 5mm auto; width: 26mm; }
+/* filetto sfumato nel colore della carta, non nel trasparente: nel PDF resta una sfumatura opaca, senza maschere */
+.back .ornament { background: linear-gradient(90deg, var(--bg), var(--oro), var(--bg)); }
 
 .back__eyebrow {
   font: 500 7pt/1.6 var(--sans); letter-spacing: .32em; text-transform: uppercase; color: var(--oro);
@@ -172,24 +179,57 @@ html[data-fronte="mappa"] [data-front="mappa"] { display: block; }
 
 .back__weekday { font: 500 7.5pt/1.6 var(--sans); letter-spacing: .32em; text-transform: uppercase; color: var(--oro); }
 .back__date { margin-top: .5mm !important; font: 400 24pt/1.1 var(--serif); color: var(--accento); }
-.back__time { margin-top: 1.5mm !important; font: 400 9pt/1.5 var(--sans); letter-spacing: .12em; }
+.back__time { margin-top: 6mm !important; font: 400 13pt/1.35 var(--serif); color: var(--accento); }
+.back__arrival { margin-top: 1mm !important; font: 300 8.5pt/1.5 var(--sans); }   /* come l'indirizzo */
+.back__arrival:empty { display: none; }
 
-.back__venue { margin-top: 6mm !important; font: 500 14pt/1.2 var(--serif); color: var(--accento); }
+.back__at { margin-top: 6mm !important; font: 500 7.5pt/1.6 var(--sans); letter-spacing: .32em; text-transform: uppercase; color: var(--oro); }
+.back__venue { margin-top: .5mm !important; font: 500 18pt/1.15 var(--serif); color: var(--accento); }
 .back__address { margin-top: 1mm !important; font: 300 8.5pt/1.5 var(--sans); }
-
-.back__program {
-  display: grid; grid-template-columns: repeat(4, 1fr);
-  width: 100%; margin: 6mm 0 0; padding: 3mm 0 0; list-style: none;
-  border-top: .25mm solid rgba(184, 155, 94, .45);
-}
-.back__program li { padding: 0 1mm; }
-.back__program li + li { border-left: .25mm solid rgba(184, 155, 94, .3); }
-.back__program b { display: block; font: 500 11pt/1.3 var(--serif); color: var(--oro); }
-.back__program span { display: block; font: 400 7pt/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
 
 .back__rsvp { font: italic 400 11.5pt/1.4 var(--serif); text-wrap: balance; }
 /* QR a sinistra, invito a inquadrarlo a destra; intorno resta bianco (zona di rispetto del codice) */
 .back__qr { display: flex; align-items: center; gap: 5mm; margin-top: 6mm; text-align: left; }
-.back__qr img { width: 22mm; height: 22mm; padding: 2.5mm; background: var(--fondo-alt); }
+/* il bordo bianco intorno al QR (zona di rispetto) non conta nell'impaginazione: margini negativi uguali al bordo,
+   così il retro si centra sulla parte stampata del codice */
+.back__qr img { width: 22mm; height: 22mm; padding: 2.5mm; margin: -2.5mm 0; background: var(--fondo-alt); }
 .back__qr p { max-width: 46mm; font: 400 8pt/1.55 var(--sans); }
 .back__qr span { display: block; margin-top: .8mm; color: var(--accento); font-weight: 500; letter-spacing: .06em; }
+
+/* --- Formato A6 (?formato=a6, solo fronte "Foto con il logo") ------------
+   Lo stesso foglio ridotto a 105/148: si impagina su 148 x 208,6 mm (A6 ha proporzioni
+   appena diverse dall'A5) e con lo zoom diventa 105 x 148 mm, su pagine A6 ("page: a6"). I testi più piccoli si ingrandiscono, perché ridotti
+   scenderebbero sotto i 6 pt; il QR resta di circa 18 mm sulla carta. */
+@page a6 { size: 105mm 148mm; margin: 0; }   /* Chrome non conosce la parola "A6" */
+html[data-formato="a6"] { --testi: 1.2; }   /* retro con i testi +20% (scelta del 31/12/2026); ?testi=100 per tornare indietro */
+html[data-formato="a6"] .sheet { page: a6; width: 148mm; height: 208.6mm; zoom: calc(105 / 148); margin-bottom: 7mm; }
+html[data-formato="a6"] .toolbar__switch { display: none; }
+html[data-formato="a6"] .pfront__kicker,
+html[data-formato="a6"] .pfront__place { font-size: 9pt; }
+html[data-formato="a6"] .pfront__date { font-size: 11pt; }
+html[data-formato="a6"] .back { padding: 11mm 13mm 11.8mm; }
+html[data-formato="a6"] .back .ornament { margin: 4mm auto; }
+html[data-formato="a6"] .back__eyebrow,
+html[data-formato="a6"] .back__weekday,
+html[data-formato="a6"] .back__at { font-size: 8.5pt; }
+html[data-formato="a6"] .back__time { font-size: 14pt; }
+html[data-formato="a6"] .back__arrival { font-size: 9.5pt; }   /* come l'indirizzo */
+html[data-formato="a6"] .back__address { font-size: 9.5pt; }
+html[data-formato="a6"] .back__qr { gap: 4mm; margin-top: 5mm; }
+html[data-formato="a6"] .back__qr img { width: 26mm; height: 26mm; }
+html[data-formato="a6"] .back__qr p { max-width: 56mm; font-size: 9.5pt; }
+@media print {
+  html[data-formato="a6"] .sheet { margin: 0; zoom: calc(105 / 148); }
+}
+
+/* --- Abbondanza per la tipografia (?formato=a6&abbondanza) ----------------
+   Pagina 111 x 154 mm: 3 mm in più per lato oltre il taglio. Fondo petrolio, curve e carta del retro
+   arrivano fino al bordo; cornice, foto e testi restano dove sono nel formato finito (spostati di --vivo,
+   cioè 3 mm prima dello zoom). */
+@page a6vivo { size: 111mm 154mm; margin: 0; }
+html[data-abbondanza] { --vivo: calc(3mm * 148 / 105); }
+html[data-abbondanza] .sheet {
+  page: a6vivo;
+  width: calc(148mm + 2 * var(--vivo)); height: calc(208.6mm + 2 * var(--vivo));
+}
+html[data-abbondanza] .back { padding: calc(11mm + var(--vivo)) calc(13mm + var(--vivo)) calc(11.8mm + var(--vivo)); }

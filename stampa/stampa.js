@@ -22,7 +22,20 @@
     });
   }
   var asked = /(?:[?&]fronte=|#)(foto|petrolio|mappa)\b/.exec(location.search + location.hash);
-  setFront(asked ? asked[1] : 'topo');
+  // formato A6 (?formato=a6): solo il fronte "Foto con il logo", foglio ridotto in stampa.css
+  // testi del retro più grandi: ?testi=110 (o 120) = +10% (+20%), stampa.css
+  var testi = /[?&]testi=(\d{2,3})\b/.exec(location.search);
+  if (testi) document.documentElement.style.setProperty('--testi', Math.min(150, Math.max(80, +testi[1])) / 100);
+  var a6 = /[?&]formato=a6\b/i.test(location.search);
+  if (a6) {
+    document.documentElement.setAttribute('data-formato', 'a6');
+    // con &abbondanza: 3 mm oltre il taglio per la tipografia (stampa.css)
+    if (/[?&]abbondanza\b/i.test(location.search)) document.documentElement.setAttribute('data-abbondanza', '');
+    var note = document.querySelector('[data-formato-nota]');
+    if (note) note.innerHTML = '<strong>Invito da stampare</strong> · A6 (105 × 148 mm), fronte "Foto con il logo" e retro. ' +
+      'Nella finestra di stampa: formato <b>A6</b>, margini <b>Nessuno</b>, <b>Grafica di sfondo</b> attiva, scala 100%.';
+  }
+  setFront(a6 ? 'mappa' : asked ? asked[1] : 'topo');
   choices.forEach(function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
@@ -46,7 +59,9 @@
   slot('names', C.coppia.nome1 + ' e ' + C.coppia.nome2);
   slot('weekday', day.toLocaleDateString('it-IT', { weekday: 'long' }));
   slot('date', day.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }));
-  slot('time', 'ore ' + C.ora + (C.arrivo ? ' · accoglienza dalle ' + C.arrivo : ''));
+  // sotto il luogo: ora della cerimonia e da che ora sono attesi gli invitati (il programma è solo sul sito)
+  slot('time', 'La cerimonia inizierà alle ore ' + C.ora);
+  slot('arrival', C.arrivo ? 'Vi aspettiamo dalle ' + C.arrivo : '');
   slot('date-dots', C.data.split('-').reverse().join(' · '));
   document.querySelectorAll('[data-slot="names-lines"]').forEach(function (el) {
     [C.coppia.nome1, 'e', C.coppia.nome2].forEach(function (t, k) {
@@ -63,19 +78,6 @@
   var rDay = r[2] === 1 ? '1°' : String(r[2]);
   var rDate = rDay + ' ' + new Date(r[0], r[1] - 1, r[2]).toLocaleDateString('it-IT', { month: 'long', year: 'numeric' });
   slot('rsvp', 'Vi chiediamo di confermare la vostra presenza entro il ' + rDate + '.');
-
-  var program = document.querySelector('[data-slot="program"]');
-  if (C.programma && C.programma.attivo) {
-    C.programma.tappe.forEach(function (t) {
-      var li = document.createElement('li');
-      var b = document.createElement('b'); b.textContent = t.ora;
-      var s = document.createElement('span'); s.textContent = t.titolo;
-      li.append(b, s);
-      program.append(li);
-    });
-  } else if (program) {
-    program.remove();
-  }
 
   /* --- Curve di livello -------------------------------------------------- */
   var W = 600, H = 851; // proporzioni A5 (148 x 210)
@@ -125,9 +127,9 @@
   // marching squares (lati: 0 alto, 1 destra, 2 basso, 3 sinistra)
   var CASES = [[], [[3, 2]], [[2, 1]], [[3, 1]], [[0, 1]], [[0, 1], [3, 2]], [[0, 2]], [[0, 3]],
     [[0, 3]], [[0, 2]], [[0, 3], [2, 1]], [[0, 1]], [[3, 1]], [[2, 1]], [[3, 2]], []];
-  var LEVELS = 26, minor = [], major = [];
+  var LEVELS = 26, minor = [], major = [], minorMid = [], majorMid = [];
   for (var lv = 1; lv < LEVELS; lv++) {
-    var q = lo + (hi - lo) * lv / LEVELS, out = lv % 5 === 0 ? major : minor;
+    var q = lo + (hi - lo) * lv / LEVELS, out = lv % 5 === 0 ? major : minor, mids = lv % 5 === 0 ? majorMid : minorMid;
     for (gy = 0; gy < NY - 1; gy++) {
       for (gx = 0; gx < NX - 1; gx++) {
         var tl = F[gy * NX + gx], tr = F[gy * NX + gx + 1], br = F[(gy + 1) * NX + gx + 1], bl = F[(gy + 1) * NX + gx];
@@ -143,6 +145,7 @@
         for (var k = 0; k < segs.length; k++) {
           var A = p[segs[k][0]], B = p[segs[k][1]];
           out.push('M' + f1(A[0]) + ' ' + f1(A[1]) + 'L' + f1(B[0]) + ' ' + f1(B[1]));
+          mids.push((A[0] + B[0]) / 2, (A[1] + B[1]) / 2);
         }
       }
     }
@@ -166,8 +169,32 @@
     '<path class="tp-maj" stroke="currentColor" d="' + major.join('') + '"/>' +
     '<path class="tp-crater" stroke="currentColor" d="' + craters + '"/>';
 
+  // Retro: curve solo verso i bordi, il centro resta pulito per il testo. Ogni tratto ha un'opacità
+  // secondo la distanza dal centro (ellisse 62% x 58%: nulla fino a 55% del raggio, piena al 100%),
+  // in 10 gradini. Niente maschere né veli sfumati: nel PDF i lettori li disegnano in modi diversi
+  // (riquadri su iPhone, ombre grigie in altri), mentre un'opacità fissa per tratto esce uguale ovunque.
+  var BANDS = 10;
+  function faded(segs, mids, cls, base) {
+    var bands = [], b, n;
+    for (n = 0; n < segs.length; n++) {
+      var dx = (mids[2 * n] - W / 2) / (.62 * W), dy = (mids[2 * n + 1] - H / 2) / (.58 * H);
+      var t = (Math.sqrt(dx * dx + dy * dy) - .55) / .45;
+      if (t <= 0) continue;
+      b = Math.min(BANDS - 1, Math.floor(t * BANDS));
+      (bands[b] = bands[b] || []).push(segs[n]);
+    }
+    var html = '';
+    for (b = 0; b < BANDS; b++) {
+      if (!bands[b]) continue;
+      var op = Math.round(base * (b + 1) / BANDS * 1000) / 1000;
+      html += '<path class="' + cls + '" stroke="currentColor" style="stroke-opacity:' + op + '" d="' + bands[b].join('') + '"/>';
+    }
+    return html;
+  }
+  var backArt = faded(minor, minorMid, 'tpb-min', .45) + faded(major, majorMid, 'tpb-maj', .8);
+
   document.querySelectorAll('svg.topo').forEach(function (svgEl) {
     // il retro (data-mirror) è lo specchio del fronte: stessa carta, vista dall'altra parte
-    svgEl.innerHTML = svgEl.hasAttribute('data-mirror') ? '<g transform="translate(' + W + ' 0) scale(-1 1)">' + art + '</g>' : art;
+    svgEl.innerHTML = svgEl.hasAttribute('data-mirror') ? '<g transform="translate(' + W + ' 0) scale(-1 1)">' + backArt + '</g>' : art;
   });
 })();

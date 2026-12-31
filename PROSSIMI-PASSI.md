@@ -100,7 +100,18 @@ intorno alla foto; velo petrolio sulle nuvole chiare per leggere nomi e data.
 Provato in Chrome headless (PDF A5 di 2 pagine, QR decodificato); non ancora stampato su carta.
 
 - [ ] Scegliere il fronte (in lavorazione: `?fronte=mappa`, "Foto con il logo"). Orario e programma aggiornati il 30/12/2026;
-  sul retro "ore 12:00 · accoglienza dalle 11:00" (campo `arrivo` in `config.js`). Provato in Chrome, non stampato.
+  sul retro data, "presso" e luogo, poi "La cerimonia inizierà alle ore 12:00" e sotto "vi aspettiamo dalle 11:00" (campo `arrivo`) al posto del programma, che resta solo sul sito (31/12/2026). Provato in Chrome, non stampato.
+- **Formato A6** (31/12/2026): `/stampa/?formato=a6`, solo fronte "Foto con il logo". È lo stesso foglio ridotto
+  a 105/148, con i testi più piccoli un po' ingranditi (almeno 6 pt sulla carta) e il QR di circa 18 mm.
+  Con `&abbondanza` la pagina è 111 × 154 mm (3 mm oltre il taglio per la tipografia).
+  PDF in `stats/stampa/`: `invito-A6-foto-con-logo.pdf` (105 × 148, per vederlo sul telefono o stamparlo a casa)
+  e `invito-A6-foto-con-logo-tipografia.pdf` (con abbondanza). Non ancora stampati.
+- In A6 il retro ha i testi +20% (spaziature e QR compresi; scelta del 31/12/2026, `&testi=100` per tornare alla misura
+  di prima). Retro centrato sulla parte stampata (margini sopra e sotto uguali entro 0,4 mm).
+- Nel PDF niente ombre sfumate, maschere o veli trasparenti sul retro (31/12/2026): su iPhone diventavano riquadri,
+  nel lettore di VS Code un'ombra grigia, MuPDF li ignorava. Le curve del retro sfumano verso il centro con
+  un'opacità per ogni tratto (`stampa.js`). Resta trasparente solo il velo petrolio sopra la foto del fronte, con i valori
+  di sempre (più scuro copriva la foto). Controllato con MuPDF; da riaprire sul telefono e in VS Code.
 - [ ] Per una tipografia: aggiungere 3 mm di margine al vivo (da chiedere alla tipografia).
 
 ## 7. Fuori da questo repository

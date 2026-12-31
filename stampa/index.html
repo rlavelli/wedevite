@@ -14,10 +14,11 @@
 <body>
   <!-- solo a schermo: istruzioni e pulsante -->
   <div class="toolbar">
-    <p><strong>Invito da stampare</strong> · A5 (148 × 210 mm), fronte e retro.
+    <p data-formato-nota><strong>Invito da stampare</strong> · A5 (148 × 210 mm), fronte e retro.
       Nella finestra di stampa: formato <b>A5</b>, margini <b>Nessuno</b>, <b>Grafica di sfondo</b> attiva, scala 100%.</p>
     <nav class="toolbar__switch" aria-label="Fronte">
       Fronte: <a href="stampa/index.html?fronte=topo" data-choice="topo">Topografica</a> · <a href="stampa/index.html?fronte=foto" data-choice="foto">Foto</a> · <a href="stampa/index.html?fronte=petrolio" data-choice="petrolio">Foto su petrolio</a> · <a href="stampa/index.html?fronte=mappa" data-choice="mappa">Foto con il logo</a>
+      · <a href="stampa/index.html?formato=a6">Formato A6</a> (solo foto con il logo)
     </nav>
     <button class="btn" type="button" onclick="window.print()">Stampa</button>
   </div>
@@ -37,7 +38,7 @@
   <section class="sheet sheet--photo" data-front="foto" aria-label="Fronte con la foto">
     <svg class="topo" viewBox="0 0 600 851" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"></svg>
     <!-- cornice petrolio: filetto pieno a 2 mm dalla foto e filetto sottile più fuori (unità: mm) -->
-    <svg class="frame" viewBox="0 0 148 210" aria-hidden="true" focusable="false">
+    <svg class="frame" viewBox="0 0 148 210" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <rect class="frame__thin" x="8.2" y="8.2" width="131.6" height="193.6"/>
       <rect class="frame__bold" x="10" y="10" width="128" height="190"/>
     </svg>
@@ -59,7 +60,7 @@
   <!-- Fronte C: come il B, ma bordo petrolio con le curve di livello avorio e cornice bianca -->
   <section class="sheet sheet--photo sheet--photo-dark" data-front="petrolio" aria-label="Fronte con la foto su petrolio">
     <svg class="topo" viewBox="0 0 600 851" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"></svg>
-    <svg class="frame" viewBox="0 0 148 210" aria-hidden="true" focusable="false">
+    <svg class="frame" viewBox="0 0 148 210" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <rect class="frame__thin" x="8.2" y="8.2" width="131.6" height="193.6"/>
       <rect class="frame__bold" x="10" y="10" width="128" height="190"/>
     </svg>
@@ -81,7 +82,7 @@
   <!-- Fronte D: come il C, ma con il logo "mondo" (mappa a linea continua con l'aereo) al posto della rosa -->
   <section class="sheet sheet--photo sheet--photo-dark sheet--logo" data-front="mappa" aria-label="Fronte con la foto e il logo">
     <svg class="topo" viewBox="0 0 600 851" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"></svg>
-    <svg class="frame" viewBox="0 0 148 210" aria-hidden="true" focusable="false">
+    <svg class="frame" viewBox="0 0 148 210" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <rect class="frame__thin" x="8.2" y="8.2" width="131.6" height="193.6"/>
       <rect class="frame__bold" x="10" y="10" width="128" height="190"/>
     </svg>
@@ -111,12 +112,14 @@
 
       <p class="back__weekday" data-slot="weekday"></p>
       <p class="back__date" data-slot="date"></p>
-      <p class="back__time" data-slot="time"></p>
 
+      <p class="back__at">presso</p>
       <p class="back__venue" data-slot="venue"></p>
       <p class="back__address" data-slot="address"></p>
 
-      <ol class="back__program" data-slot="program"></ol>
+      <!-- al posto del programma: ora della cerimonia e da che ora sono attesi gli invitati -->
+      <p class="back__time" data-slot="time"></p>
+      <p class="back__arrival" data-slot="arrival"></p>
 
       <div class="ornament" aria-hidden="true"></div>
       <p class="back__rsvp" data-slot="rsvp"></p>
